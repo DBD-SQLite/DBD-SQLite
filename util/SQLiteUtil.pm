@@ -209,6 +209,10 @@ my %since = (
   ERROR_UNABLE => '3051000',
   IOERR_BADKEY => '3051000',
   IOERR_CODEC => '3051000',
+  DBCONFIG_FP_DIGITS => '3053000',
+  LIMIT_PARSER_DEPTH => '3053000',
+  LIMIT_SCHEMA => '3054000',
+  LIMIT_TRIGGER_STEPS => '3054000',
 
   status_parameters_for_prepared_statements => '3006004',
   extended_result_codes => '3006005',
@@ -231,6 +235,7 @@ my %since = (
 my %until = (
   CONFIG_CHUNKALLOC => '3006004',
   DBCONFIG_LOOKASIDE => '3006023',
+  COPY => '3054000',  # used to be a part of authorizer action codes, but repurposed
   virtual_table_indexing_information => '3007000',
   checkpoint_operation_parameters => '3008007',
 );
@@ -286,6 +291,8 @@ my $ignore_tag_re = join '|', (
   'virtual_table_constraint_operator_codes',
   'virtual_table_indexing_information',
   'options_for_sqlite3session_object_config',
+  'options_for_sqlite3changegroup_config',
+  'control_flags_for_sqlite3_result_str',
 );
 
 my %compat = map {$_ => 1} qw/
@@ -336,7 +343,7 @@ sub extract_constants {
   %constants;
 }
 
-my %bad_dist = map {$_ => 1} qw/3061601 3120000 3090300 3120100 3180100/;
+my %bad_dist = map {$_ => 1} qw/3061601 3120000 3090300 3120100 3180100 3520000/;
 sub versions {
   my $res = HTTP::Tiny->new->get("https://sqlite.org/changes.html");
   reverse grep {$_->as_num >= 3060100 && !$bad_dist{$_->as_num}} map {s/_/./g; SQLiteUtil::Version->new($_)} $res->{content} =~ /name="version_(3_[\d_]+)"/g;

@@ -74,7 +74,6 @@ _const_authorizer_action_codes()
         SQLITE_CREATE_VTABLE = SQLITE_CREATE_VTABLE
         SQLITE_DROP_VTABLE = SQLITE_DROP_VTABLE
         SQLITE_FUNCTION = SQLITE_FUNCTION
-        SQLITE_COPY = SQLITE_COPY
     CODE:
         RETVAL = ix;
     OUTPUT:
@@ -540,6 +539,30 @@ _const_database_connection_configuration_options_3049000_zero()
         SQLITE_DBCONFIG_ENABLE_ATTACH_CREATE = 1
         SQLITE_DBCONFIG_ENABLE_ATTACH_WRITE = 2
         SQLITE_DBCONFIG_ENABLE_COMMENTS = 3
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
+#if SQLITE_VERSION_NUMBER >= 3053000
+
+IV
+_const_database_connection_configuration_options_3053000()
+    ALIAS:
+        SQLITE_DBCONFIG_FP_DIGITS = SQLITE_DBCONFIG_FP_DIGITS
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_database_connection_configuration_options_3053000_zero()
+    ALIAS:
+        SQLITE_DBCONFIG_FP_DIGITS = 1
     CODE:
         RETVAL = 0;
     OUTPUT:
@@ -1817,6 +1840,56 @@ _const_run_time_limit_categories_3008007_zero()
 
 #endif
 
+#if SQLITE_VERSION_NUMBER >= 3053000
+
+IV
+_const_run_time_limit_categories_3053000()
+    ALIAS:
+        SQLITE_LIMIT_PARSER_DEPTH = SQLITE_LIMIT_PARSER_DEPTH
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_run_time_limit_categories_3053000_zero()
+    ALIAS:
+        SQLITE_LIMIT_PARSER_DEPTH = 1
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
+#if SQLITE_VERSION_NUMBER >= 3054000
+
+IV
+_const_run_time_limit_categories_3054000()
+    ALIAS:
+        SQLITE_LIMIT_SCHEMA = SQLITE_LIMIT_SCHEMA
+        SQLITE_LIMIT_TRIGGER_STEPS = SQLITE_LIMIT_TRIGGER_STEPS
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_run_time_limit_categories_3054000_zero()
+    ALIAS:
+        SQLITE_LIMIT_SCHEMA = 1
+        SQLITE_LIMIT_TRIGGER_STEPS = 2
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
 # For backward compatibility
 
 MODULE = DBD::SQLite    PACKAGE = DBD::SQLite
@@ -1857,7 +1930,6 @@ _const__authorizer_action_codes()
         CREATE_VTABLE = SQLITE_CREATE_VTABLE
         DROP_VTABLE = SQLITE_DROP_VTABLE
         FUNCTION = SQLITE_FUNCTION
-        COPY = SQLITE_COPY
     CODE:
         RETVAL = ix;
     OUTPUT:
