@@ -1999,6 +1999,40 @@ contains the value and the type, as of 1.65_01.
 
   $dbh->sqlite_create_function( 'md5', 1, sub { return [md5($_[0]), SQL_BLOB] } );
 
+To remove a function, pass C<undef> as C<$coderef>.
+
+=head3 Lifetime of callbacks
+
+DBD::SQLite keeps a reference to C<$coderef> while the function is
+registered. With SQLite 3.7.3 or newer, the reference is released when
+the function is replaced by another function with the same C<$name>
+and C<$argc>, when the function is removed, or when the database
+handle is disconnected. The same applies to the C<$pkg> of
+C<sqlite_create_aggregate> and, regardless of the SQLite version, to
+the C<$coderef> of C<sqlite_create_collation>. With older SQLite,
+every function and aggregate registered is kept until the database
+handle is disconnected.
+
+Note that if C<$coderef> refers to an object that holds the database
+handle, as a closure over C<$self> in a method typically does, the
+object, the database handle and the function refer to each other.
+None of them is freed, and the object's C<DESTROY> is not called,
+until the database handle is explicitly disconnected (or the program
+ends). Use a weak reference to the object in the function to avoid
+this:
+
+  use Scalar::Util qw/weaken/;
+
+  my $weak_self = $self;
+  weaken($weak_self);
+  $self->{dbh}->sqlite_create_function( 'example', 1, sub {
+      return $weak_self->example(@_);
+  });
+
+The same goes for the callbacks of the other methods, such as
+C<sqlite_create_aggregate>, C<sqlite_create_collation>,
+C<sqlite_commit_hook> and C<sqlite_set_authorizer>.
+
 =head3 REGEXP function
 
 SQLite includes syntactic support for an infix operator 'REGEXP', but
