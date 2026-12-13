@@ -213,6 +213,9 @@ my %since = (
   LIMIT_PARSER_DEPTH => '3053000',
   LIMIT_SCHEMA => '3054000',
   LIMIT_TRIGGER_STEPS => '3054000',
+  DBCONFIG_VDBE_TRACE => '3055000',
+  MOVED => '3055000',
+  LIMIT_CTES => '3055000',
 
   status_parameters_for_prepared_statements => '3006004',
   extended_result_codes => '3006005',

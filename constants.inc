@@ -570,6 +570,30 @@ _const_database_connection_configuration_options_3053000_zero()
 
 #endif
 
+#if SQLITE_VERSION_NUMBER >= 3055000
+
+IV
+_const_database_connection_configuration_options_3055000()
+    ALIAS:
+        SQLITE_DBCONFIG_VDBE_TRACE = SQLITE_DBCONFIG_VDBE_TRACE
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_database_connection_configuration_options_3055000_zero()
+    ALIAS:
+        SQLITE_DBCONFIG_VDBE_TRACE = 1
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
 #if SQLITE_VERSION_NUMBER >= 3006002
 
 IV
@@ -1774,6 +1798,30 @@ _const_result_codes_3007017_zero()
 
 #endif
 
+#if SQLITE_VERSION_NUMBER >= 3055000
+
+IV
+_const_result_codes_3055000()
+    ALIAS:
+        SQLITE_MOVED = SQLITE_MOVED
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_result_codes_3055000_zero()
+    ALIAS:
+        SQLITE_MOVED = 1
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
 IV
 _const_run_time_limit_categories()
     ALIAS:
@@ -1883,6 +1931,30 @@ _const_run_time_limit_categories_3054000_zero()
     ALIAS:
         SQLITE_LIMIT_SCHEMA = 1
         SQLITE_LIMIT_TRIGGER_STEPS = 2
+    CODE:
+        RETVAL = 0;
+    OUTPUT:
+        RETVAL
+
+#endif
+
+#if SQLITE_VERSION_NUMBER >= 3055000
+
+IV
+_const_run_time_limit_categories_3055000()
+    ALIAS:
+        SQLITE_LIMIT_CTES = SQLITE_LIMIT_CTES
+    CODE:
+        RETVAL = ix;
+    OUTPUT:
+        RETVAL
+
+#else
+
+IV
+_const_run_time_limit_categories_3055000_zero()
+    ALIAS:
+        SQLITE_LIMIT_CTES = 1
     CODE:
         RETVAL = 0;
     OUTPUT:
