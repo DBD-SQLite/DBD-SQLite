@@ -1,5 +1,6 @@
 Changes
 constants.inc
+cpanfile
 dbdimp.c
 dbdimp.h
 dbdimp_tokenizer.inc
@@ -90,6 +91,9 @@ t/63_param_values.t
 t/64_limit.t
 t/65_db_config.t
 t/66_get_autocommit.t
+t/67_txn_state.t
+t/68_upgraded_no_unicode.t
+t/69_bind_decimal_as_real.t
 t/cookbook_variance.t
 t/lib/SQLiteTest.pm
 t/rt_106151_outermost_savepoint.t
