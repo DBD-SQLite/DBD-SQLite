@@ -94,6 +94,8 @@ t/66_get_autocommit.t
 t/67_txn_state.t
 t/68_upgraded_no_unicode.t
 t/69_bind_decimal_as_real.t
+t/70_immediate_transaction.t
+t/71_callback_lifetime.t
 t/cookbook_variance.t
 t/lib/SQLiteTest.pm
 t/rt_106151_outermost_savepoint.t
