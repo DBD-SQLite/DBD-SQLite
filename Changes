@@ -1,5 +1,11 @@
 Changes for Perl extension DBD-SQLite
 
+1.79 2026-12-21
+    - Upgraded SQLite to 3.55.0
+    - Pass a __float128 to the Qf format on every quadmath build (GH#123, Getty++)
+    - Clarify BEGIN IMMEDIATE issues (GH#120, Grinnz++)
+    - Fix and document lifetime issues on callbacks (GH#77, hoehrmann++)
+
 1.78 2026-01-02
     - Switched to a production version
 
