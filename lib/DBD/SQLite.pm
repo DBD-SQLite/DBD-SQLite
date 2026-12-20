@@ -1501,6 +1501,27 @@ cause a "deadlock". To avoid this, DBD::SQLite internally issues
 a C<BEGIN IMMEDIATE> if you begin a transaction by calling
 C<begin_work> or by turning off C<AutoCommit> (since 1.38_01).
 
+Note that neither C<begin_work> nor turning off C<AutoCommit> issues
+a C<BEGIN> by itself. They only change the C<AutoCommit> flag of the
+database handle, and DBD::SQLite issues the C<BEGIN IMMEDIATE> (or
+C<BEGIN>) right before the next statement is executed. Until then,
+no transaction is active in the SQLite library, no lock is held, and
+C<sqlite_get_autocommit> and C<sqlite_txn_state> report that there is
+no transaction.
+
+If you need to begin a transaction and acquire the write lock right
+away, issue a C<BEGIN IMMEDIATE> statement explicitly instead of calling
+C<begin_work>. You can end the transaction with C<commit> or C<rollback>
+as usual.
+
+Note also that C<BEGIN IMMEDIATE> acquires a write lock, and thus,
+a transaction that only reads a (writable) database also blocks
+other writers, and other C<BEGIN IMMEDIATE>s, until it ends.
+If the database is read-only, older versions of SQLite (than 3.34.0,
+bundled with DBD::SQLite 1.66 and older) used to raise an error
+"attempt to write a readonly database" even if you only wanted
+to C<SELECT>. Now C<BEGIN IMMEDIATE> just starts a read transaction.
+
 If you really need to turn off this feature for some reasons,
 set C<sqlite_use_immediate_transaction> database handle attribute
 to false, and the default C<deferred> transaction will be used.
@@ -1700,7 +1721,9 @@ penalty. See above for details.
 
 If you set this to true, DBD::SQLite tries to issue a C<begin
 immediate transaction> (instead of C<begin transaction>) when
-necessary. See above for details.
+necessary, that is, right before the first statement is executed
+after you call C<begin_work> or turn off C<AutoCommit>. See above
+for details.
 
 As of version 1.38_01, this attribute is set to true by default.
 If you really need to use C<deferred> transactions for some reasons,
